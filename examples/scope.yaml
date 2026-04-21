@@ -1,0 +1,34 @@
+# ──────────────────────────────────────────────────────────────────────
+# scope.yaml — política de targets autorizados
+# ──────────────────────────────────────────────────────────────────────
+# Esta es la red de seguridad de HADES: ningún comando activo (nmap,
+# masscan, hydra…) se ejecuta sobre un target que no pase este guard.
+#
+# Regla: deny gana a allow. Si `allow` queda vacío → deny-all por defecto.
+#
+# Cargar:
+#     from hades_core import ScopeGuard
+#     guard = ScopeGuard.from_yaml("scope.yaml")
+#     guard.check("192.168.1.1")
+
+allow:
+  # Prefijos string estilo HADES_PRO v3.0 (compatibilidad).
+  prefixes:
+    - "127."
+    - "localhost"
+  # CIDRs RFC1918 + CG-NAT para laboratorio doméstico.
+  cidrs:
+    - "192.168.0.0/16"
+    - "10.0.0.0/8"
+    - "172.16.0.0/12"
+    - "172.27.0.0/16"      # WSL vEthernet
+  # Hosts sueltos autorizados explícitamente.
+  hosts:
+    - "localhost"
+    - "127.0.0.1"
+
+deny:
+  # Ejemplos de redes prohibidas (deja vacío si no te aplican).
+  cidrs: []
+  hosts:
+    - "0.0.0.0"

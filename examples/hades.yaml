@@ -1,0 +1,34 @@
+# ──────────────────────────────────────────────────────────────────────
+# hades.yaml — configuración de ejemplo para HADES Free / Pro
+# ──────────────────────────────────────────────────────────────────────
+# Cargar desde código:
+#     from hades_core import load_config
+#     cfg = load_config("./hades.yaml")
+#
+# Cualquier valor puede sobreescribirse por env (prefijo HADES_):
+#     HADES_REASONER_BACKEND=noop
+#     HADES_LOG_LEVEL=DEBUG
+#
+# Los SECRETOS NUNCA van en este archivo. Sólo en variables de entorno:
+#     HADES_CLAUDE_API_KEY=sk-...
+#     HADES_MOLTBOOK_API_KEY=moltbook_sk_...
+
+edition: pro                   # free | pro
+reports_dir: ~/hades_pro_reports
+auto_interval: 1800            # segundos entre escaneos en modo --auto
+
+reasoner:
+  backend: ollama              # ollama | claude | noop
+  model: HADES-AUTO
+  fallback_model: qwen2.5:7b
+  url: http://172.27.64.1:11434/api/generate
+  timeout: 180
+  max_tokens: 1200
+  temperature: 0.3
+
+scope:
+  file: ./scope.yaml           # opcional; si no existe, no hay guard
+
+logging:
+  level: INFO                  # DEBUG | INFO | WARNING | ERROR
+  file: /tmp/hades.log
