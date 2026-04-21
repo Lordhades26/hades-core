@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Cache creado por mounts Cowork (no commitear)
+pytest-cache-files-*/
+
+# Secretos — JAMÁS commitear
+.env
+.env.*
+*.secret.yaml
